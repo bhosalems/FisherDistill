@@ -70,7 +70,7 @@ defines a signed margin r<sub>ℓ</sub>(f) and a closed-form critic D<sup>F</sup
 
 ## Checkpoints and inference
 
-We release one-step FisherDistill generators in one Hugging Face repository, [🤗 mbhosale/FisherDistill](https://huggingface.co/mbhosale/FisherDistill), with inference code in [`src/`](src/). The training code is not part of this release.
+We release one-step FisherDistill generators in one Hugging Face repository, [🤗 mbhosale/FisherDistill](https://huggingface.co/mbhosale/FisherDistill), with inference code in [`src/`](src/). The training code will be released soon.
 
 | Model | Setting | NFE | FID | Weights |
 |---|---|---:|---:|---|
