@@ -68,9 +68,30 @@ defines a signed margin r<sub>ℓ</sub>(f) and a closed-form critic D<sup>F</sup
 - The one-step FisherDistill SANA models match or surpass their 20-step teachers in FID (25.24 vs. 26.38 at 0.6B; 26.73 vs. 26.83 at 1.6B).
 - FisherDistill reaches its reported checkpoint with fewer refinement samples and fewer GPU-hours than the matched GAN arm in all six settings, e.g. **2.7× fewer GPU-hours** (63.7 vs. 173.3) and **2.0× fewer samples** (6.24M vs. 12.64M) on DMD2 ImageNet-64, and **2.6× fewer GPU-hours** (40.6 vs. 106.0) on SD3-Medium.
 
-## Code
+## Checkpoints and inference
 
-Source code will be released in this repository.
+We release one-step FisherDistill generators in one Hugging Face repository, [🤗 mbhosale/FisherDistill](https://huggingface.co/mbhosale/FisherDistill), with inference code in [`src/`](src/). The training code is not part of this release.
+
+| Model | Setting | NFE | FID | Weights |
+|---|---|---:|---:|---|
+| FisherDistill on SiD | ImageNet 64×64, class-conditional (EDM teacher) | 1 | 1.34 | [`imagenet64/fisherdistill_sid_imagenet64.safetensors`](https://huggingface.co/mbhosale/FisherDistill/blob/main/imagenet64/fisherdistill_sid_imagenet64.safetensors) |
+| FisherDistill on DMD | ImageNet 64×64, class-conditional (EDM teacher) | 1 | 1.40 | [`imagenet64/fisherdistill_dmd2_imagenet64.safetensors`](https://huggingface.co/mbhosale/FisherDistill/blob/main/imagenet64/fisherdistill_dmd2_imagenet64.safetensors) |
+| FisherDistill on SiD-DiT | Text-to-image 512×512, SANA 0.6B teacher | 1 | 25.24 | [`sana-0.6b/`](https://huggingface.co/mbhosale/FisherDistill/tree/main/sana-0.6b) |
+
+```bash
+pip install -r src/requirements.txt
+cd src
+
+# ImageNet 64x64: one image per (class, seed)
+python generate_imagenet.py --model sid --classes 1,207,980 --seeds 0-3 --outdir ../samples/imagenet
+
+# SANA 0.6B text-to-image, one step, no CFG (text encoder and VAE come from Efficient-Large-Model/Sana_600M_512px_diffusers)
+python generate_sana.py --prompt "a red fox in the snow at golden hour, detailed fur" --seeds 0-3 --outdir ../samples/sana
+```
+
+Weights are downloaded from the Hugging Face Hub on first use. Pass `--weights` (ImageNet, a local `.safetensors` file) or `--transformer` (SANA, a local copy of the repository) to skip the download. FIDs are from the paper's tables. Re-evaluating the released files with the paper's protocol gives FID 1.37 (SiD, mean of 3 trials), 1.42 (DMD) and 25.21 (SANA 0.6B, CLIP 0.326), within evaluation noise of the reported values.
+
+**Licences.** The ImageNet generators are derived from the EDM ImageNet-64 teacher and use NVIDIA's EDM network code (`src/fisherdistill/edm_networks.py`), both under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The SANA generator is derived from SANA 0.6B and SiD-DiT and follows the [NVIDIA SANA licence](https://huggingface.co/Efficient-Large-Model/Sana_600M_512px_diffusers) (Gemma terms apply to the text encoder). All released weights are for non-commercial research use.
 
 ## Citation
 
