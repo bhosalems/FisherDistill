@@ -6,7 +6,7 @@
 
 <sub>†Corresponding author.</sub>
 
-[**Project page**](https://bhosalems.github.io/FisherDistill/) &nbsp;·&nbsp; arXiv (coming soon)
+[**Project page**](https://bhosalems.github.io/FisherDistill/) &nbsp;·&nbsp; [**arXiv**](https://arxiv.org/abs/2611.07604)
 
 ![1024×1024 samples from 2-step FisherDistill on SD3-Medium](docs/static/img/teaser_sd3.jpg)
 <sub>1024×1024 samples from our 2-step FisherDistill built on 1.x-Distill Stage-I and distilled from SD3-Medium.</sub>
@@ -60,7 +60,7 @@ defines a signed margin r<sub>ℓ</sub>(f) and a closed-form critic D<sup>F</sup
 † Reproduced with the official code under a matched training budget. Each group is evaluated with its base framework's protocol; compare within a group only. Full tables (including teachers, Aesthetic and ImageReward scores) are in the paper and on the [project page](https://bhosalems.github.io/FisherDistill/).
 
 - The one-step FisherDistill SANA models match or surpass their 20-step teachers in FID (25.24 vs. 26.38 at 0.6B; 26.73 vs. 26.83 at 1.6B).
-- FisherDistill reaches its best FID after **1.34M** refinement samples on DMD2, versus **4.93M** for the matched GAN arm (∼1.0M vs. ∼2.0M on SiD-DiT).
+- FisherDistill reaches its reported checkpoint with fewer refinement samples and fewer GPU-hours than the matched GAN arm in all six settings, e.g. **2.7× fewer GPU-hours** (63.7 vs. 173.3) and **2.0× fewer samples** (6.24M vs. 12.64M) on DMD2 ImageNet-64, and **2.6× fewer GPU-hours** (40.6 vs. 106.0) on SD3-Medium.
 
 ## Code
 
@@ -68,4 +68,11 @@ Source code will be released in this repository.
 
 ## Citation
 
-BibTeX will be added with the arXiv release.
+```bibtex
+@article{bhosale2026fisherdistill,
+  title   = {FisherDistill: Diffusion Distribution Distillation via Closed-Form Fisher Critics},
+  author  = {Bhosale, Mahesh and Zhai, Yuanhao and Lyu, Siwei and Yuan, Junsong and Doermann, David and Chen, Defang},
+  journal = {arXiv preprint arXiv:2611.07604},
+  year    = {2026}
+}
+```
