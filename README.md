@@ -89,7 +89,7 @@ python generate_imagenet.py --model sid --classes 1,207,980 --seeds 0-3 --outdir
 python generate_sana.py --prompt "a red fox in the snow at golden hour, detailed fur" --seeds 0-3 --outdir ../samples/sana
 ```
 
-Weights are downloaded from the Hugging Face Hub on first use. Pass `--weights` (ImageNet, a local `.safetensors` file) or `--transformer` (SANA, a local copy of the repository) to skip the download. FIDs are from the paper's tables. Re-evaluating the released files with the paper's protocol gives FID 1.37 (SiD, mean of 3 trials), 1.42 (DMD) and 25.21 (SANA 0.6B, CLIP 0.326), within evaluation noise of the reported values.
+Weights are downloaded from the Hugging Face Hub on first use. Pass `--weights` (ImageNet, a local `.safetensors` file) or `--transformer` (SANA, a local copy of the repository) to skip the download. FIDs are from the paper's tables.
 
 **Licences.** The ImageNet generators are derived from the EDM ImageNet-64 teacher and use NVIDIA's EDM network code (`src/fisherdistill/edm_networks.py`), both under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The SANA generator is derived from SANA 0.6B and SiD-DiT and follows the [NVIDIA SANA licence](https://huggingface.co/Efficient-Large-Model/Sana_600M_512px_diffusers) (Gemma terms apply to the text encoder). All released weights are for non-commercial research use.
 
