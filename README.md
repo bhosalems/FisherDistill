@@ -33,10 +33,14 @@ defines a signed margin r<sub>ℓ</sub>(f) and a closed-form critic D<sup>F</sup
 |---|---:|---:|---:|
 | DMD | 2.64 | 0.76 | 0.59 |
 | DMD2† (GAN) | 1.42 | 0.74 | 0.60 |
+| SwD-MMD† (on DMD) | 1.44 | 0.73 | 0.61 |
+| FD-loss† (on DMD) | 2.28 | 0.77 | 0.58 |
 | RealUID† (on DMD) | 3.07 | 0.74 | 0.58 |
 | **FisherDistill (on DMD)** | **1.40** | 0.74 | 0.62 |
 | SiD (α = 1.2) | 1.54 | 0.74 | 0.63 |
 | SiD²A† (GAN, α = 1.0) | 1.31 | 0.74 | 0.62 |
+| SwD-MMD† (on SiD) | 1.55 | 0.76 | 0.61 |
+| FD-loss† (on SiD) | 1.43 | 0.76 | 0.60 |
 | RealUID† (on SiD) | 1.45 | 0.74 | 0.62 |
 | **FisherDistill (on SiD)** | **1.34** | 0.76 | 0.63 |
 
@@ -45,6 +49,8 @@ defines a signed margin r<sub>ℓ</sub>(f) and a closed-form critic D<sup>F</sup
 | Teacher · framework | Method | NFE | FID ↓ | CLIP ↑ | GenEval ↑ | HPSv2 ↑ | PickScore ↑ |
 |---|---|---:|---:|---:|---:|---:|---:|
 | SD v1.5 · DMD2 | DMD2† (GAN) | 1 | 8.58 | 0.300 | 0.343 | 0.256 | 20.00 |
+| | SwD-MMD† | 1 | 9.68 | 0.303 | 0.344 | 0.256 | 20.04 |
+| | FD-loss† | 1 | 8.75 | 0.302 | 0.340 | 0.255 | 20.01 |
 | | RealUID† | 1 | 9.37 | 0.303 | 0.352 | 0.256 | 20.06 |
 | | **FisherDistill** | 1 | **8.46** | 0.304 | 0.348 | 0.257 | 20.07 |
 | SD3-Medium · 1.x-Distill | Stage II† (GAN) | 2 | 30.20 | 0.330 | 0.655 | 0.288 | 22.59 |
